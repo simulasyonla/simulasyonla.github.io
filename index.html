@@ -69,13 +69,17 @@
   .btn-ghost { border: 1.5px solid var(--line); color: var(--text); }
   @media (hover: hover) { .btn-ghost:hover { border-color: var(--cyan); } }
   .btn svg { width: 20px; height: 20px; }
-  .sound { position: absolute; top: max(14px, calc(env(safe-area-inset-top) - 4px)); right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
-    width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(7,11,26,.55); color: var(--text);
+  .sound { position: absolute; top: max(13px, calc(env(safe-area-inset-top) - 5px)); right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+    width: 44px; height: 44px; border: 0; background: none; color: var(--text);
     display: grid; place-items: center; cursor: pointer; padding: 0; }
-  @media (hover: hover) { .sound:hover { border-color: var(--cyan); } }
-  .sound svg { width: 22px; height: 22px; }
+  /* görünen daire 36px (logoyla aynı ölçek), dokunma alanı 44px kalır */
+  .sound::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(7,11,26,.55); }
+  .sound svg { position: relative; }
+  @media (hover: hover) { .sound:hover::before { border-color: var(--cyan); } }
+  .sound svg { width: 18px; height: 18px; }
   .sound .on { display: none; }
-  .sound[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+  .sound[aria-pressed="true"] { color: var(--orange); }
+  .sound[aria-pressed="true"]::before { border-color: var(--orange); }
   .sound[aria-pressed="true"] .on { display: block; }
   .sound[aria-pressed="true"] .off { display: none; }
   .hint { position: absolute; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); bottom: 22px; color: var(--muted); font-size: 13px; }
