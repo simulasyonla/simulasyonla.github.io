@@ -340,7 +340,7 @@
 <script>
 {
   const btn = document.querySelector('.sound'), audio = document.getElementById('music');
-  const TARGET = 0.7; let fade = null;
+  const TARGET = 0.45; let fade = null;
   function ramp(to, ms, done) {
     clearInterval(fade); const from = audio.volume, t0 = performance.now();
     fade = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms);
