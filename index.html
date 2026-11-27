@@ -69,6 +69,15 @@
   .btn-ghost { border: 1.5px solid var(--line); color: var(--text); }
   .btn-ghost:hover { border-color: var(--cyan); }
   .btn svg { width: 20px; height: 20px; }
+  .sound { position: absolute; top: max(14px, calc(env(safe-area-inset-top) - 4px)); right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+    width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(7,11,26,.55); color: var(--text);
+    display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .sound:hover { border-color: var(--cyan); }
+  .sound svg { width: 22px; height: 22px; }
+  .sound .on { display: none; }
+  .sound[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+  .sound[aria-pressed="true"] .on { display: block; }
+  .sound[aria-pressed="true"] .off { display: none; }
   .hint { position: absolute; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); bottom: 22px; color: var(--muted); font-size: 13px; }
 
   /* ---------- seriler ---------- */
@@ -144,6 +153,11 @@
   <div class="hero-fallback" aria-hidden="true"></div>
   <canvas id="scene" aria-hidden="true"></canvas>
   <a class="brand" href="#"><img src="img/logo-512.png" alt="">Simülasyonla</a>
+  <button class="sound" type="button" aria-pressed="false" aria-label="Müziği aç">
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <audio id="music" src="audio/muzik.mp3" preload="none" loop></audio>
   <div class="wrap hero-copy">
     <h1>Merak ettiğin her şey, 3D simülasyonla.</h1>
     <p>Bilimden ekonomiye, zor soruları fiziksel olarak doğru 3D simülasyonlarla 40 saniyede anlatıyoruz.</p>
@@ -319,6 +333,27 @@
   </div>
 </footer>
 
+<script>
+{
+  const btn = document.querySelector('.sound'), audio = document.getElementById('music');
+  const TARGET = 0.7; let fade = null;
+  function ramp(to, ms, done) {
+    clearInterval(fade); const from = audio.volume, t0 = performance.now();
+    fade = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms);
+      audio.volume = from + (to - from) * k; if (k >= 1) { clearInterval(fade); done && done(); } }, 30);
+  }
+  function setState(on) { btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Müziği kapat' : 'Müziği aç'); }
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.volume = 0;
+      audio.play().then(() => { setState(true); ramp(TARGET, 600); }).catch(() => setState(false));
+    } else {
+      setState(false); ramp(0, 400, () => audio.pause());
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) { audio.pause(); setState(false); } });
+}
+</script>
 <script type="module">
   const canvas = document.getElementById('scene');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
