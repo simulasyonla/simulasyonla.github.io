@@ -72,11 +72,11 @@
   .sound { position: absolute; top: max(13px, calc(env(safe-area-inset-top) - 5px)); right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
     width: 44px; height: 44px; border: 0; background: none; color: var(--text);
     display: grid; place-items: center; cursor: pointer; padding: 0; }
-  /* görünen daire 34px (logoyla aynı), dokunma alanı 44px kalır */
-  .sound::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(7,11,26,.55); }
+  /* görünen daire 30px (logodan küçük), dokunma alanı 44px kalır */
+  .sound::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(7,11,26,.55); }
   .sound svg { position: relative; }
   @media (hover: hover) { .sound:hover::before { border-color: var(--cyan); } }
-  .sound svg { width: 18px; height: 18px; }
+  .sound svg { width: 16px; height: 16px; }
   .sound .on { display: none; }
   .sound[aria-pressed="true"] { color: var(--orange); }
   .sound[aria-pressed="true"]::before { border-color: var(--orange); }
