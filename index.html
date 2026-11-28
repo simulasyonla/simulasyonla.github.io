@@ -146,6 +146,7 @@
 
   footer { margin-top: clamp(72px, 12vw, 128px); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
     color: #7C88AC; font-size: 14px; }
+  footer a { color: var(--muted); text-underline-offset: 3px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } summary::after { transition: none; } }
@@ -332,7 +333,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Simülasyonla</span>
+    <span>© 2026 Simülasyonla · <a href="mailto:simulasyonla@gmail.com">simulasyonla@gmail.com</a></span>
     <span>Animasyonlar temsilidir. Ekonomi içerikleri yatırım tavsiyesi değildir.</span>
   </div>
 </footer>
